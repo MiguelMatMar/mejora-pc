@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mejora de tu PC</title>
+<meta name="description" content="Plan para mejorar tu PC: qué cambiar, cuánto cuesta y cuánto gana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d17; --bg2:#121527; --card:#171b31; --line:#262b4a;
+    --text:#eef0ff; --muted:#9aa0c3;
+    --accent:#7c5cff; --accent2:#00e0b8; --warn:#ffb547; --bad:#ff5c7a;
+    --amd:#ff4655; --nv:#76d14b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;
+    background-image:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.25),transparent 60%),
+                     radial-gradient(700px 400px at -10% 30%,rgba(0,224,184,.12),transparent 60%);
+    background-attachment:fixed;}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  section{padding:48px 0}
+  .tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent2);margin-bottom:10px}
+
+  /* HERO */
+  .hero{padding:72px 0 32px;text-align:center}
+  .hero h1{font-size:clamp(2.2rem,7vw,4rem);margin-bottom:14px}
+  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:560px;margin:0 auto 28px}
+  .big-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:680px;margin:0 auto}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 10px}
+  .stat b{display:block;font-family:"Space Grotesk";font-size:clamp(1.5rem,5vw,2.2rem)}
+  .stat small{color:var(--muted);font-size:.8rem}
+  .s1 b{color:var(--accent2)} .s2 b{color:var(--accent)} .s3 b{color:var(--warn)}
+
+  /* BEFORE / AFTER */
+  .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+  .pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .pc h3{margin-bottom:12px;font-size:1.2rem}
+  .pc.after{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 40px rgba(124,92,255,.25)}
+  .pc ul{list-style:none;display:grid;gap:8px}
+  .pc li{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;padding:8px 10px;background:var(--bg2);border-radius:10px}
+  .pc li span:first-child{color:var(--muted)}
+  .pc li .new{color:var(--accent2);font-weight:600}
+  .arrow{display:flex;align-items:center;font-size:2rem;color:var(--accent)}
+
+  /* BUILDER */
+  .builder{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+  .parts{display:grid;gap:12px}
+  .part{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:.2s}
+  .part.off{opacity:.45}
+  .part-head{display:flex;gap:12px;align-items:center}
+  .ico{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:var(--bg2)}
+  .part-head .t{flex:1;min-width:0}
+  .part-head h3{font-size:1.05rem}
+  .part-head .sub{color:var(--muted);font-size:.85rem}
+  .price{font-family:"Space Grotesk";font-weight:700;font-size:1.1rem;white-space:nowrap}
+  .badge{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+  .must{background:rgba(255,92,122,.15);color:var(--bad)}
+  .opt{background:rgba(0,224,184,.12);color:var(--accent2)}
+  .why{margin-top:10px;font-size:.88rem;color:var(--muted);display:none}
+  .part.open .why{display:block}
+  .more{background:none;border:0;color:var(--accent);font:inherit;font-size:.82rem;cursor:pointer;margin-top:8px;padding:0}
+
+  .switch{position:relative;width:46px;height:26px;flex:none}
+  .switch input{opacity:0;width:0;height:0}
+  .switch span{position:absolute;inset:0;background:var(--line);border-radius:99px;cursor:pointer;transition:.2s}
+  .switch span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  .switch input:checked+span{background:var(--accent)}
+  .switch input:checked+span:before{transform:translateX(20px)}
+
+  .gpus{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  .gpu{border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:12px;padding:10px;text-align:left;cursor:pointer;font:inherit;transition:.15s}
+  .gpu:hover{border-color:var(--muted)}
+  .gpu b{display:block;font-size:.92rem}
+  .gpu small{color:var(--muted);font-size:.78rem}
+  .gpu.sel{border-color:var(--accent);background:rgba(124,92,255,.15)}
+  .gpu .brand{font-size:.66rem;font-weight:700;letter-spacing:.06em}
+  .gpu .amd{color:var(--amd)} .gpu .nv{color:var(--nv)}
+
+  .summary{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .total{font-family:"Space Grotesk";font-size:2.6rem;font-weight:700}
+  .total small{font-size:1rem;color:var(--muted);font-weight:500}
+  .bar{height:14px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .4s}
+  .bar.over i{background:linear-gradient(90deg,var(--warn),var(--bad))}
+  .left{font-size:.9rem;color:var(--muted)}
+  .left b{color:var(--accent2)}
+  .left.over b{color:var(--bad)}
+  .perf{margin-top:22px}
+  .perf h4{font-size:.9rem;margin-bottom:10px}
+  .prow{display:grid;grid-template-columns:70px 1fr 48px;align-items:center;gap:8px;font-size:.82rem;margin-bottom:8px}
+  .prow .pb{height:22px;background:var(--bg2);border-radius:6px;overflow:hidden}
+  .prow .pb i{display:block;height:100%;border-radius:6px;transition:width .5s}
+  .prow.b i{background:var(--muted)}
+  .prow.a i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .prow em{font-style:normal;font-weight:700;text-align:right}
+  .note{font-size:.75rem;color:var(--muted);margin-top:8px}
+
+  /* STEPS */
+  .steps{display:grid;gap:10px;counter-reset:s}
+  .step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.2s}
+  .step input{width:22px;height:22px;accent-color:var(--accent2);flex:none;margin-top:2px;cursor:pointer}
+  .step b{display:block}
+  .step span{color:var(--muted);font-size:.88rem}
+  .step.done{opacity:.55}
+  .step.done b{text-decoration:line-through}
+  .step.alert{border-color:var(--warn)}
+
+  .keep{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:.9rem}
+
+  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .tip h3{font-size:1rem;margin:6px 0}
+  .tip p{color:var(--muted);font-size:.88rem}
+  .tip .e{font-size:1.6rem}
+
+  footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:.8rem}
+
+  @media (max-width:760px){
+    .ba{grid-template-columns:1fr}
+    .arrow{justify-content:center;transform:rotate(90deg)}
+    .builder{grid-template-columns:1fr}
+    .summary{position:static}
+    .tips{grid-template-columns:1fr}
+  }
+  @media (max-width:420px){
+    .big-stats{grid-template-columns:1fr}
+    .gpus{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="tag">Plan de mejora · 2026</div>
+  <h1>Tu PC, pero <span>el doble de bestia</span></h1>
+  <p>Qué hay que cambiar, por qué y cuánto cuesta. Toca las opciones de abajo y verás cómo cambia el precio y el rendimiento.</p>
+  <div class="big-stats">
+    <div class="stat s1"><b id="hTotal">0 €</b><small>coste estimado</small></div>
+    <div class="stat s2"><b id="hPerf">x2</b><small>más rendimiento gráfico</small></div>
+    <div class="stat s3"><b>1500 €</b><small>presupuesto máximo</small></div>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="tag">Antes y después</div>
+  <h2 style="margin-bottom:18px">Qué cambia en tu PC</h2>
+  <div class="ba">
+    <div class="pc">
+      <h3>😐 Ahora</h3>
+      <ul>
+        <li><span>Gráfica</span><span>RX 6600 XT 8 GB</span></li>
+        <li><span>Procesador</span><span>i5-10400F</span></li>
+        <li><span>Fuente</span><span>Nox 750 W Bronze</span></li>
+        <li><span>RAM</span><span>16 GB 2666</span></li>
+        <li><span>Placa</span><span>TUF B460M-PLUS</span></li>
+      </ul>
+    </div>
+    <div class="arrow">➜</div>
+    <div class="pc after">
+      <h3>🚀 Después</h3>
+      <ul>
+        <li><span>Gráfica</span><span class="new" id="aGpu">RX 9070 XT 16 GB</span></li>
+        <li><span>Procesador</span><span class="new" id="aCpu">i7-10700F</span></li>
+        <li><span>Fuente</span><span class="new">850 W Gold</span></li>
+        <li><span>RAM</span><span id="aRam">16 GB 2666</span></li>
+        <li><span>Placa</span><span>TUF B460M-PLUS</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="tag">Monta tu mejora</div>
+  <h2 style="margin-bottom:18px">Elige y mira el precio</h2>
+  <div class="builder">
+    <div class="parts" id="parts"></div>
+    <aside class="summary">
+      <div class="left">Total estimado</div>
+      <div class="total"><span id="total">0</span> <small>€</small></div>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+      <div class="left" id="left"></div>
+
+      <div class="perf">
+        <h4>🎮 Rendimiento en juegos a 1440p</h4>
+        <div class="prow b"><span>Ahora</span><div class="pb"><i id="pBefore"></i></div><em>100%</em></div>
+        <div class="prow a"><span>Después</span><div class="pb"><i id="pAfter"></i></div><em id="pAfterTxt">0%</em></div>
+        <p class="note">Aproximado y depende del juego. El grueso de la mejora lo da la gráfica.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="tag">Lo que se queda</div>
+  <h2 style="margin-bottom:18px">No hace falta tocar</h2>
+  <div class="keep">
+    <div class="chip">🧩 Placa base</div>
+    <div class="chip">📦 Caja</div>
+    <div class="chip">💾 Discos</div>
+    <div class="chip">⌨️ Teclado y ratón</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="tag">Paso a paso</div>
+  <h2 style="margin-bottom:6px">Orden para montarlo</h2>
+  <p style="color:var(--muted);margin-bottom:18px">Marca cada paso cuando lo hagas.</p>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section class="wrap">
+  <div class="tag">Ojo con esto</div>
+  <h2 style="margin-bottom:18px">Tres cosas importantes</h2>
+  <div class="tips">
+    <div class="tip"><div class="e">⚡</div><h3>Gráfica y fuente, a la vez</h3><p>Tu fuente actual no tiene los cables para muchas gráficas nuevas y no es de fiar con ellas. Nunca pongas la gráfica nueva con la fuente vieja.</p></div>
+    <div class="tip"><div class="e">❄️</div><h3>El i7 necesita disipador</h3><p>El ventilador que venía con el i5 se queda corto para el i7. Uno de torre cuesta unos 40 € y lo mantiene fresco y silencioso.</p></div>
+    <div class="tip"><div class="e">🛒</div><h3>Procesador de 2ª mano</h3><p>El i7-10700F ya no se fabrica: búscalo en Wallapop o eBay. Tu placa solo admite procesadores de 10ª generación.</p></div>
+  </div>
+</section>
+
+<footer class="wrap">Precios orientativos de noviembre de 2026. Revísalos antes de comprar.</footer>
+
+<script>
+const BUDGET = 1500;
+const GPUS = [
+  {id:"9070xt", brand:"AMD", name:"RX 9070 XT", vram:"16 GB", price:700, perf:230, note:"Mejor calidad/precio"},
+  {id:"5070ti", brand:"NVIDIA", name:"RTX 5070 Ti", vram:"16 GB", price:800, perf:240, note:"DLSS, streaming, IA"},
+  {id:"9070",   brand:"AMD", name:"RX 9070", vram:"16 GB", price:600, perf:200, note:"Más barata"},
+  {id:"5070",   brand:"NVIDIA", name:"RTX 5070", vram:"12 GB", price:580, perf:190, note:"Más barata con DLSS"},
+];
+const PARTS = [
+  {id:"gpu", ico:"🎮", name:"Tarjeta gráfica", must:true, why:"Es lo que más se nota: más del doble de FPS. Con 16 GB de memoria va sobrada para jugar a 1440p varios años."},
+  {id:"psu", ico:"⚡", name:"Fuente 850 W Gold", sub:"Corsair RM850e, MSI MAG A850GL o Seasonic Focus GX", price:110, must:true, why:"La Nox actual es una fuente barata, solo tiene 2 cables PCIe (muchas gráficas nuevas piden 3) y no tiene el conector nuevo de NVIDIA. Una buena fuente protege todo el PC."},
+  {id:"cpu", ico:"🧠", name:"Procesador i7-10700F", sub:"De segunda mano · 8 núcleos / 16 hilos", price:120, must:false, on:true, why:"Pasa de 6 a 8 núcleos: +15-25 % en juegos que tiran de CPU (CS2, Warzone, simuladores). Es lo mejor que admite tu placa B460."},
+  {id:"cool", ico:"❄️", name:"Disipador de torre", sub:"Thermalright Peerless Assassin o similar", price:40, must:false, on:true, link:"cpu", why:"Necesario si pones el i7. El de serie no da para tanto."},
+  {id:"mon", ico:"🖥️", name:"Monitor 1440p 165 Hz", sub:"Solo si ahora juegas en 1080p", price:250, must:false, on:false, why:"Con esta gráfica, jugar a 1080p es desperdiciarla. Un 1440p de 144-180 Hz se ve mucho más nítido y fluido."},
+  {id:"ram", ico:"🧮", name:"RAM 32 GB (2x16)", sub:"DDR4 3200 · irá a 2933 en tu placa", price:80, must:false, on:false, why:"16 GB van justos en juegos nuevos con Discord y el navegador abiertos. Con 32 GB no te preocupas más."},
+];
+const STEPS = [
+  {b:"Comprar gráfica y fuente", s:"Lo primero y lo que más mejora. Se instalan juntas.", alert:true},
+  {b:"Cambiar la fuente", s:"Desconecta todo, saca la Nox y conecta la nueva."},
+  {b:"Instalar la gráfica nueva", s:"Usa cables PCIe separados, no uno con dos puntas. Instala los drivers nuevos."},
+  {b:"Cambiar el procesador", s:"Quita el i5, pon el i7 y la pasta térmica (el disipador nuevo suele traerla)."},
+  {b:"Montar el disipador de torre", s:"Comprueba que cabe en la caja (unos 155 mm de alto)."},
+  {b:"Extras: RAM y monitor", s:"Con lo que sobre del presupuesto."},
+];
+
+let state = {gpu:"9070xt", cpu:true, cool:true, mon:false, ram:false, steps:[]};
+try{ const s = JSON.parse(localStorage.getItem("mejoraPC")); if(s) state = {...state, ...s}; }catch(e){}
+const save = () => { try{ localStorage.setItem("mejoraPC", JSON.stringify(state)); }catch(e){} };
+
+const $ = id => document.getElementById(id);
+const gpu = () => GPUS.find(g => g.id === state.gpu) || GPUS[0];
+
+function renderParts(){
+  $("parts").innerHTML = PARTS.map(p => {
+    const on = p.must || state[p.id];
+    const price = p.id === "gpu" ? gpu().price : p.price;
+    const sub = p.id === "gpu" ? `${gpu().name} · ${gpu().vram}` : p.sub;
+    const toggle = p.must ? "" :
+      `<label class="switch" title="Incluir"><input type="checkbox" data-t="${p.id}" ${on?"checked":""}><span></span></label>`;
+    const gpus = p.id !== "gpu" ? "" : `<div class="gpus">${GPUS.map(g =>
+      `<button class="gpu ${g.id===state.gpu?"sel":""}" data-g="${g.id}">
+         <span class="brand ${g.brand==="AMD"?"amd":"nv"}">${g.brand}</span>
+         <b>${g.name}</b><small>~${g.price} € · ${g.note}</small></button>`).join("")}</div>`;
+    return `<div class="part ${on?"":"off"}" id="p-${p.id}">
+      <div class="part-head">
+        <div class="ico">${p.ico}</div>
+        <div class="t"><h3>${p.name}<span class="badge ${p.must?"must":"opt"}">${p.must?"Imprescindible":"Recomendado"}</span></h3>
+          <div class="sub">${sub}</div></div>
+        <div class="price">${price} €</div>${toggle}
+      </div>${gpus}
+      <button class="more" data-m="${p.id}">¿Por qué? ▾</button>
+      <div class="why">${p.why}</div>
+    </div>`;
+  }).join("");
+}
+
+function update(){
+  let total = 0;
+  PARTS.forEach(p => { if(p.must || state[p.id]) total += p.id==="gpu" ? gpu().price : p.price; });
+  const perf = Math.round(gpu().perf * (state.cpu ? 1.08 : 1));
+  $("total").textContent = total; $("hTotal").textContent = total + " €";
+  $("hPerf").textContent = "x" + (perf/100).toFixed(1).replace(".", ",");
+  const pct = Math.min(100, total / BUDGET * 100);
+  $("barFill").style.width = pct + "%";
+  const over = total > BUDGET;
+  $("bar").classList.toggle("over", over);
+  $("left").className = "left" + (over ? " over" : "");
+  $("left").innerHTML = over ? `Te pasas por <b>${total-BUDGET} €</b>` : `Te sobran <b>${BUDGET-total} €</b> de ${BUDGET} €`;
+  const max = 270;
+  $("pBefore").style.width = (100/max*100) + "%";
+  $("pAfter").style.width = (perf/max*100) + "%";
+  $("pAfterTxt").textContent = perf + "%";
+  $("aGpu").textContent = `${gpu().name} ${gpu().vram}`;
+  $("aCpu").textContent = state.cpu ? "i7-10700F" : "i5-10400F";
+  $("aCpu").className = state.cpu ? "new" : "";
+  $("aRam").textContent = state.ram ? "32 GB 3200" : "16 GB 2666";
+  $("aRam").className = state.ram ? "new" : "";
+}
+
+function renderSteps(){
+  $("steps").innerHTML = STEPS.map((s,i) => {
+    const d = state.steps.includes(i);
+    return `<label class="step ${d?"done":""} ${s.alert?"alert":""}"><input type="checkbox" data-s="${i}" ${d?"checked":""}>
+      <div><b>${i+1}. ${s.b}</b><span>${s.s}</span></div></label>`;
+  }).join("");
+}
+
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-g]");
+  if(g){ state.gpu = g.dataset.g; save(); renderParts(); update(); return; }
+  const m = e.target.closest("[data-m]");
+  if(m){ $("p-"+m.dataset.m).classList.toggle("open"); }
+});
+document.addEventListener("change", e => {
+  const t = e.target.dataset.t, s = e.target.dataset.s;
+  if(t){
+    state[t] = e.target.checked;
+    if(t==="cpu") state.cool = e.target.checked;      // el disipador va con el i7
+    if(t==="cool" && !e.target.checked) state.cpu = false;
+    save(); renderParts(); update();
+  }
+  if(s !== undefined){
+    const i = +s;
+    state.steps = e.target.checked ? [...state.steps, i] : state.steps.filter(x => x !== i);
+    save(); renderSteps();
+  }
+});
+
+renderParts(); renderSteps(); update();
+</script>
+</body>
+</html>
